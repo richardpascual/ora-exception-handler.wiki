@@ -12,43 +12,42 @@ The following Oracle PL/SQL Built-in packages and objects should make the _ORA-E
 **Some Code Examples of How to Track Application State**
 
 The usefulness of these three identifying properties (client_info, module and action) is that they can be set at any time by the same few lines of code no matter what package you are tracking.  Additional tracking hooks can be set at one line per instance.  This is how it might look in a PL/SQL stored procedure (this block has not been tested, but it's pretty close.  You can find this chunk in one of my [Github Gists:Example of implementation of DBMS_APPLICATION_INFO in Oracle PL/SQL (10g and later)](https://gist.github.com/richardpascual/b8674881dac0280f606d).
-<code>
-<language=SQL>
-      CREATE or REPLACE PROCEDURE PROCESS_TWEET_LOG is
-         c_client_info   constant   V$SESSION.CLIENT_INFO%TYPE := 'DEV-DATABASE, OPS408 SCHEMA';      
-         c_module_name   constant   V$SQLAREA.MODULE_NAME%TYPE := 'PROCESS_TWEET_LOG';
-         l_action        V$SQLAREA.ACTION%TYPE:= null;
 
-      BEGIN
-         DBMS_APPLICATION_INFO.SET_CLIENT_INFO (client_info => c_client_info); 
-         DBMS_APPLICATION_INFO.SET_MODULE ( module_name => c_module_name, action_name => l_action );
 
+    CREATE or REPLACE PROCEDURE PROCESS_TWEET_LOG is
+        c_client_info   constant   V$SESSION.CLIENT_INFO%TYPE := 'DEV-DATABASE, OPS408 SCHEMA';      
+        c_module_name   constant   V$SQLAREA.MODULE_NAME%TYPE := 'PROCESS_TWEET_LOG';
+        l_action        V$SQLAREA.ACTION%TYPE:= null;
+
+    BEGIN
+        DBMS_APPLICATION_INFO.SET_CLIENT_INFO (client_info => c_client_info); 
+        DBMS_APPLICATION_INFO.SET_MODULE ( module_name => c_module_name, action_name => l_action );
+ 
       -- Initialize Twitterizer
          l_action:= 'LoadTweetLog';
          DBMS_APPLICATION_INFO.SET_ACTION (action_name => l_action);
 
-         ... begin Tweet Log Loading Process here.
-             <more PL/SQL Code here>
-
+      ... begin Tweet Log Loading Process here.
+           <more PL/SQL Code here>
       -- Count Tweets by seven demographic dimensions
          l_action:= 'CountBySeven';
          DBMS_APPLICATION_INFO.SET_ACTION (action_name => l_action);
 
-         ... begin Tweet Log Counting Process here.
-             <more PL/SQL Code here>
+      ... begin Tweet Log Counting Process here.
+          <more PL/SQL Code here>
       ...
       EXCEPTION
          WHEN OTHERS THEN
             err_pkg.handle;
-      END
 
-</code>
+    END;
 
 In this example notice that the self-declared values of `MODULE` and `CLIENT_INFO` were set up as constant values.  These can also change, but it is helpful to reserve the higher-level values of the name to hold something in common if they are from the same package object at the very least.  Whatever is put into these buckets can be anything, but some sort of taxonomy will help with troubleshooting from data that is reported.  An example hierarchy:
 
 > `SCHEMA/INSTANCE (client-info) > PACKAGE (module) > ACTION (procedure/function)`
 
 or if more info is needed within the procedure/function itself, just reassign: 
+
 1. `CLIENT_INFO` to `PACKAGE`
 2. `MODULE` to `PROCEDURE/FUNCTION`
 3. `ACTION` to ... whatever internal sections divide up within your module.
