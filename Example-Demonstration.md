@@ -19,7 +19,7 @@ This is a sample Oracle PL/SQL stored procedure with two insert statements again
         dbms_output.put_line('Sheriff Rick Grimes added for duty.');
 
         -- This one is NOT: (note, I am forcing re-use of a sequenced ID that is supposed to be 
-	-- unique for all records)
+	    -- unique for all records)
 
         INSERT INTO DOJ_PERSON ( PERSON_ID, PERSON_NAME, DATE_OF_BIRTH, DATE_ADDED, DATE_MODIFIED )
              VALUES ( 1, 'ROSCOE PICO', to_date('15-AUG-1995','DD-MON-YYYY'), sysdate, null);
@@ -55,8 +55,8 @@ This is a sample Oracle PL/SQL stored procedure with two insert statements again
 		
         select * from errlog;
 		
-		
-<div align="center"><img src="images/errlog-simple-output.JPG"></div>		
+
+![Output Data from ERRLOG Process](images/errlog-simple-output.JPG)		
 
 
 This is what the output of the table content looks like, showing the exception thrown and also recording the two optional text fields specified by the package design.  These fields work well for self-identification, so that the object that fails has a way of naming itself when the exception log is populated.
