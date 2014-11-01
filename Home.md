@@ -22,7 +22,7 @@ That's it. Very simple. The default behavior is to pass error data into the ERRL
 
 ## License ##
 
-Creative Commons 4.0 Unported License, Share Alike, Non-Commercial Only.
+Creative Commons 4.0 Unported License  
 
 
 
