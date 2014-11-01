@@ -21,6 +21,9 @@ The simplest implementation is to call the package in an exception block within 
 That's it. Very simple. The default behavior is to pass error data into the ERRLOG table so querying the errlog table will reveal the exception output received from the database.
 
 ## License ##
-This project is NOT an open-source licensed software product as it was taken from an copyrighted text published by O'Reilly book publishers.  I would like to make sure that this package remains undead as it was invaluable to the development of my career as an Oracle programmer.
 
-Thanks to author of this code her colleagues at O'Reilly.
+Creative Commons 4.0 Unported License, Share Alike, Non-Commercial Only.
+
+
+
+
