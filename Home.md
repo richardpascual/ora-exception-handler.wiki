@@ -25,7 +25,7 @@ That's it. Very simple. The default behavior is to pass error data into the ERRL
 *Creative Commons Attribution-ShareAlike 4.0 International License* 
 
 [License Details for this Wiki Document:](http://creativecommons.org/licenses/by-sa/4.0/)<br />
-![Creative Commons License](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)
+![Creative Commons License](https://i.creativecommons.org/l/by-sa/4.0/88x31.png)<br /><br />
 <span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">ora-exception-handler documentation</span> by <a xmlns:cc="http://creativecommons.org/ns#" href="https://github.com/richardpascual" property="cc:attributionName" rel="cc:attributionURL">Richard Pascual</a> 
 is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.<br /><br />
 Based on a work at <a xmlns:dct="http://purl.org/dc/terms/" href="https://github.com/richardpascual/ora-exception-handler/wiki" rel="dct:source">https://github.com/richardpascual/ora-exception-handler/wiki</a>.
