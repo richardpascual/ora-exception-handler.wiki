@@ -1,3 +1,3 @@
-![Table ERRLOG](http://imgur.com/Sx9tzTL)
+![Table ERRLOG](http://i.imgur.com/Sx9tzTL.png)
 
-![Table ERRMORE](http://imgur.com/36XQ74q)
+![Table ERRMORE](http://i.imgur.com/36XQ74q.png)
