@@ -55,4 +55,15 @@ or if more info is needed within the procedure/function itself, just reassign:
 The helpful thing is that changing your taxonomy even after you've established another is very easy.  The only things that really change are the object headers, where the client_info, module and action are initially declared.  Some additional documentation on how to use [DBMS_APPLICATION_INFO](http://psoug.org/reference/dbms_applic_info.html) can be found at PSOUG.org, a good reference on how to manipulate `CLIENT_INFO`, `MODULE` and `ACTION` values.
 
 
+## Completed Upgrade (2015)
 
+The listed design description and other changes have been completed.  This section is a detailed discussion of the newly implemented changes.  Additional design considerations for functions overlooked.  Notably consider the size limits of the newly added parameter/property variables:
+
+1. CLIENT_INFO:  64 Characters
+1. MODULE:       48 Characters
+1. ACTION:       32 Characters
+
+The list of things to do:
+
+1. Modify SQL calls to the `V$SESSION` DBA view as it is unnecessary because of the `DBMS_APPLICATION_INFO` package procedures.  All that is necessary is to call or set the appropriate `OUT` or `IN` typed parameter and its procedure.
+1.  Add to the documentation a way to leverage this package for the logging of simple warnings in addition to general exception handling.
