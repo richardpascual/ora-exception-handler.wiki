@@ -52,5 +52,7 @@ or if more info is needed within the procedure/function itself, just reassign:
 2. `MODULE` to `PROCEDURE/FUNCTION`
 3. `ACTION` to ... whatever internal sections divide up within your module.
 
-The helpful thing is that changing your taxonomy even after you've established another is very easy.  The only things that really change are the object headers, where the client_info, module and action are initially declared.
+The helpful thing is that changing your taxonomy even after you've established another is very easy.  The only things that really change are the object headers, where the client_info, module and action are initially declared.  Some additional documentation on how to use [DBMS_APPLICATION_INFO](http://psoug.org/reference/dbms_applic_info.html) can be found at PSOUG.org, a good reference on how to manipulate `CLIENT_INFO`, `MODULE` and `ACTION` values.
+
+
 
