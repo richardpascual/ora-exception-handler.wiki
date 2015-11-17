@@ -23,7 +23,7 @@ You definitely need to consider if you want your clob data stored inline with th
 
     Prompt Table ERRMORE;
 
-`    CREATE TABLE ERRMORE
+    CREATE TABLE ERRMORE
 
     (
 
