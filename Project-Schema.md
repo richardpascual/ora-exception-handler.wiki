@@ -21,9 +21,9 @@ You definitely need to consider if you want your clob data stored inline with th
 
     DROP TABLE ERRMORE CASCADE CONSTRAINTS;
 
-    Prompt Table ERRMORE;
+    Prompt Table ERRMORE;`
 
-CREATE TABLE ERRMORE
+`CREATE TABLE ERRMORE
 (
   ERRINFO_ID      INTEGER,
   ERRLOG_ID       INTEGER,
@@ -86,8 +86,7 @@ LOGGING
 NOCOMPRESS 
 NOCACHE
 NOPARALLEL
-MONITORING;
-`
+MONITORING;`
 
 
 Note that not all the parameters need to be defined, especially if you do not know what their effects might be.  Anything left out of the parameter list falls back to the system defaults, which are adequate for most situations (and can be changed later anyways if it is an issue).  
