@@ -21,9 +21,9 @@ You definitely need to consider if you want your clob data stored inline with th
 
     DROP TABLE ERRMORE CASCADE CONSTRAINTS;
 
-    Prompt Table ERRMORE;`
+    Prompt Table ERRMORE;
 
-`CREATE TABLE ERRMORE
+` CREATE TABLE ERRMORE
 (
   ERRINFO_ID      INTEGER,
   ERRLOG_ID       INTEGER,
