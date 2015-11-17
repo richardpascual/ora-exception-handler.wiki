@@ -3,7 +3,7 @@
 It may be useful to familiarize yourself with this package as it offers access to enhanced features of the 2.0 release of the ora-exception-handler program.
 
 **READ_CLIENT_INFO**
-   `dbms_application_info.set_client_info(client_info OUT VARCHAR2(64));`
+   `dbms_application_info.read_client_info(client_info OUT VARCHAR2(64));`
 
 **SET_CLIENT_INFO**
    `dbms_application_info.set_client_info(client_info IN VARCHAR2(64));`
