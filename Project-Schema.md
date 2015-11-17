@@ -24,14 +24,18 @@ You definitely need to consider if you want your clob data stored inline with th
     Prompt Table ERRMORE;
 
 ` CREATE TABLE ERRMORE
+
 (
+
   ERRINFO_ID      INTEGER,
   ERRLOG_ID       INTEGER,
   STACK           VARCHAR2(4000 BYTE),
   BACKTRACE       VARCHAR2(4000 BYTE),
   FULL_STACK      CLOB,
   FULL_BACKTRACE  CLOB
+
 )
+
 LOB (FULL_STACK) STORE AS (
   TABLESPACE LOB_DATA
   ENABLE       STORAGE IN ROW
@@ -39,6 +43,7 @@ LOB (FULL_STACK) STORE AS (
   RETENTION
   NOCACHE
   LOGGING
+
       STORAGE    (
                   INITIAL          80K
                   NEXT             1M
@@ -49,6 +54,7 @@ LOB (FULL_STACK) STORE AS (
                   FLASH_CACHE      DEFAULT
                   CELL_FLASH_CACHE DEFAULT
                  ))
+
 LOB (FULL_BACKTRACE) STORE AS (
   TABLESPACE LOB_DATA
   ENABLE       STORAGE IN ROW
@@ -56,6 +62,7 @@ LOB (FULL_BACKTRACE) STORE AS (
   RETENTION
   NOCACHE
   LOGGING
+
       STORAGE    (
                   INITIAL          80K
                   NEXT             1M
@@ -66,12 +73,14 @@ LOB (FULL_BACKTRACE) STORE AS (
                   FLASH_CACHE      DEFAULT
                   CELL_FLASH_CACHE DEFAULT
                  ))
+
 TABLESPACE SUPPORT_DATA
 RESULT_CACHE (MODE DEFAULT)
 PCTUSED    0
 PCTFREE    10
 INITRANS   1
 MAXTRANS   255
+
 STORAGE    (
             INITIAL          80K
             NEXT             1M
@@ -82,11 +91,12 @@ STORAGE    (
             FLASH_CACHE      DEFAULT
             CELL_FLASH_CACHE DEFAULT
            )
+
 LOGGING 
 NOCOMPRESS 
 NOCACHE
 NOPARALLEL
-MONITORING;`
+MONITORING;
 
 
 Note that not all the parameters need to be defined, especially if you do not know what their effects might be.  Anything left out of the parameter list falls back to the system defaults, which are adequate for most situations (and can be changed later anyways if it is an issue).  
